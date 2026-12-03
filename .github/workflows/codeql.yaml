@@ -21,6 +21,8 @@ jobs:
       - uses: github/codeql-action/init@9e8d0789d4a0fa9ceb6b1738f7e269594bdd67f0
         with:
           languages: python
+      - name: Fail before the upload
+        run: exit 1
       - uses: github/codeql-action/analyze@9e8d0789d4a0fa9ceb6b1738f7e269594bdd67f0
         with:
           category: "/language:python"
