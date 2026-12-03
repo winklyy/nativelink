@@ -1,0 +1,26 @@
+name: CodeQL test
+
+on:
+  push:
+    branches: ["mq-test"]
+  pull_request:
+    branches: ["mq-test"]
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: CodeQL (python)
+    runs-on: ubuntu-24.04
+    permissions:
+      security-events: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: github/codeql-action/init@9e8d0789d4a0fa9ceb6b1738f7e269594bdd67f0
+        with:
+          languages: python
+      - uses: github/codeql-action/analyze@9e8d0789d4a0fa9ceb6b1738f7e269594bdd67f0
+        with:
+          category: "/language:python"
